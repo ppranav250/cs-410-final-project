@@ -1,8 +1,15 @@
 import re
 
+units = {"cup", "cups", "c", "tbsp", "tablespoon", "tablespoons", "tsp", "teaspoon", "teaspoons", "t", "oz", "ounce", "ounces", "lb", "lbs", "pound", "pounds", "g", "gram", "grams", "kg", "ml", "liter", "quart", "qt", "pint", "pt", "gallon", "gal", "pkg", "package", "can", "cans", "jar", "bottle", "box", "carton", "container", "stick", "sticks", "clove", "cloves", "slice", "slices", "dash", "pinch", "bunch", "head", "sprig", "sprigs", "piece", "pieces", "envelope", "bag", "inch",}
+
+prepwords = {"chopped", "diced", "minced", "sliced", "melted", "softened", "beaten", "divided", "grated", "shredded", "crushed", "cubed", "peeled", "seeded", "drained", "rinsed", "cooked", "uncooked", "fresh", "freshly", "frozen", "large", "small", "medium", "finely", "coarsely", "thinly", "roughly", "optional", "taste", "room", "temperature", "about", "approximately", "plus", "more", "for", "serving", "packed", "firmly", "lightly", "heaping", "level", "and", "or", "of", "the", "to", "into", "cut", "thick", "halved", "quartered", "trimmed", "unsalted", "salted", "warm", "cold", "accompaniment", "garnish", "a", "an", "in", "with",}
 
 def normalize_line(line):
-    text = line.lower()
-    text = re.sub(r"[^a-z ]", " ", text)
-    words = text.split()
-    return " ".join(words)
+    txt = line.lower()
+    txt = re.sub(r"[^a-z ]", " ", txt)
+    keep=[]
+    for w in txt.split():
+        if w in units or w in prepwords:
+            continue
+        keep.append(w)
+    return " ".join(keep)
