@@ -6,7 +6,9 @@ prepwords = {"chopped", "diced", "minced", "sliced", "melted", "softened", "beat
 
 def normalize_line(line):
     txt = line.lower()
-    txt = re.sub(r"[^a-z ]", " ", txt)
+    txt=re.sub(r"\(.*?\)", " ", txt)
+    txt = txt.split(",")[0]
+    txt=re.sub(r"[^a-z ]", " ", txt)
     keep=[]
     for w in txt.split():
         if w in units or w in prepwords:
