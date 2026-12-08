@@ -52,3 +52,11 @@ def normalize_line(line):
             continue
         keep.append(w)
     return " ".join(keep), free_of
+
+def normalize_pantry(txt):
+    items = []
+    for part in txt.split(","):
+        cleaned, free_of = normalize_line(part)
+        if cleaned != "":
+            items.append(cleaned)
+    return items
