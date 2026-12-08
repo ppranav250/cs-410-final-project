@@ -1,0 +1,14 @@
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+indexes/*
+!indexes/.gitkeep
+
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.env.*
+*.env
+*.env.*
