@@ -5,6 +5,26 @@ units = {"cup", "cups", "c", "tbsp", "tablespoon", "tablespoons", "tsp", "teaspo
 prepwords = {"chopped", "diced", "minced", "sliced", "melted", "softened", "beaten", "divided", "grated", "shredded", "crushed", "cubed", "peeled", "seeded", "drained", "rinsed", "cooked", "uncooked", "fresh", "freshly", "frozen", "large", "small", "medium", "finely", "coarsely", "thinly", "roughly", "optional", "taste", "room", "temperature", "about", "approximately", "plus", "more", "for", "serving", "packed", "firmly", "lightly", "heaping", "level", "and", "or", "of", "the", "to", "into", "cut", "thick", "halved", "quartered", "trimmed", "unsalted", "salted", "warm", "cold", "accompaniment", "garnish", "a", "an", "in", "with",}
 
 
+freewords = {"dairy": "dairy", "milk": "dairy", "lactose": "dairy", "egg": "egg", "gluten": "wheat", "wheat": "wheat", "peanut": "peanut", "nut": "tree_nut", "soy": "soy", "sesame": "sesame",}
+
+subphrases = {"non-dairy": "dairy", "nondairy": "dairy", "non dairy": "dairy", "egg substitute": "egg", "egg replacer": "egg",}
+
+
+def find_free_of(txt):
+    freeof = set()
+    for w in freewords:
+        phr1 = w + "-free"
+        phr2 = w + " free"
+        if phr1 in txt or phr2 in txt:
+            freeof.add(freewords[w])
+            txt = txt.replace(phr1, " ")
+            txt = txt.replace(phr2, " ")
+    for phr in subphrases:
+        if phr in txt:
+            freeof.add(subphrases[phr])
+            txt = txt.replace(phr, " ")
+    return txt, freeof
+
 def singularize(w):
     if w.endswith("ies") and len(w) > 4:
         return w[:-3]+ "y"
@@ -21,6 +41,7 @@ def singularize(w):
 
 def normalize_line(line):
     txt = line.lower()
+    txt, free_of = find_free_of(txt)
     txt=re.sub(r"\(.*?\)", " ", txt)
     txt = txt.split(",")[0]
     txt=re.sub(r"[^a-z ]", " ", txt)
@@ -30,4 +51,4 @@ def normalize_line(line):
         if w in units or w in prepwords:
             continue
         keep.append(w)
-    return " ".join(keep)
+    return " ".join(keep), free_of
