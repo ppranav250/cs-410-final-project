@@ -19,9 +19,11 @@ def remove_exceptions(txt, exceptions):
     return pad.strip()
 
 
-def tag_line(txt, lex):
+def tag_line(txt, lex, free_of):
     found = set()
     for allerg in lex:
+        if allerg in free_of:
+            continue
         check=txt
         if "exceptions" in lex[allerg]:
             check = remove_exceptions(txt, lex[allerg]["exceptions"])
