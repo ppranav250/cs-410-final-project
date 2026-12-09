@@ -163,7 +163,9 @@ def singularize(word):
         return word[:-2]
     if word.endswith("ches") or word.endswith("shes"):
         return word[:-2]
-    if word.endswith("ss") or word.endswith("us") or word.endswith("is"):
+    if word.endswith("ss") or word.endswith("us"):
+        return word
+    if word.endswith("is") and len(word) <= 4:
         return word
     if word.endswith("s") and len(word) > 3:
         return word[:-1]
