@@ -22,7 +22,7 @@
       "bechamel", "ranch", "caesar", "margarine", "oleo", "butterscotch", "white chocolate",
       "chocolate chip", "chocolate morsel", "semi sweet chip", "semisweet chip",
       "semi sweet morsel", "semisweet morsel", "caramel", "dulce de leche", "fudge", "toffee",
-      "brickle", "nutella", "dry jack"
+      "brickle", "nutella", "dry jack", "pancake mix", "oleomargarine"
     ],
     "exceptions": [
       "peanut butter", "almond butter", "cashew butter", "sunflower butter", "apple butter",
@@ -44,7 +44,7 @@
       "creamer potato", "vegan margarine", "miracle whip", "marshmallow whip", "swiss style",
       "swiss dumpling", "swiss meringue", "swiss roll", "caramel chicken", "caramel pork",
       "caramel fish", "ranch house", "ranch stew", "little caesar", "evaporated coconut",
-      "earth balance", "knorr swiss", "soy coffee creamer"
+      "earth balance", "knorr swiss", "soy coffee creamer", "custard powder", "potato pancake mix"
     ]
   },
   "egg": {
@@ -63,9 +63,10 @@
       "profiterole", "quiche", "souffle", "wonton", "spaetzle"
     ],
     "exceptions": [
-      "egg cream", "custard powder", "bird custard", "waffle iron", "waffle maker", "waffle fry",
-      "crepe pan", "pancake syrup", "pancake turner", "souffle dish", "flan ring", "flan pan",
-      "flan dish", "little caesar", "pancake mix", "pancake flour", "waffle mix", "waffle syrup"
+      "custard powder", "bird custard", "waffle iron", "waffle maker", "waffle fry", "crepe pan",
+      "pancake syrup", "pancake turner", "souffle dish", "flan ring", "flan pan", "flan dish",
+      "little caesar", "pancake mix", "pancake flour", "waffle mix", "waffle syrup",
+      "chocolate egg cream", "vanilla egg cream", "coffee egg cream", "eclair cake"
     ]
   },
   "wheat": {
@@ -105,16 +106,18 @@
       "pasta shell", "shell pasta", "shell noodle", "tart shell", "pizza shell", "patty shell",
       "velveeta shell", "stuffing shell", "stuffed shell", "puff shell", "dessert shell",
       "soft taco shell", "matzoh", "matza", "matzot", "farfel", "roni", "hamburger helper",
-      "breading", "breaded", "shake n bake", "shake bake", "tempura", "roux", "cream mushroom",
-      "cream chicken", "cream celery", "cream potato", "cream shrimp", "cream broccoli",
-      "cream onion soup", "cream asparagus", "cream cauliflower", "golden mushroom soup",
-      "cream soup", "soya sauce", "shoyu", "kecap", "ketjap", "ponzu", "mentsuyu", "tsuyu",
-      "eel sauce", "unagi sauce", "sukiyaki sauce", "yakitori sauce", "yakitori tare",
-      "bulgogi sauce", "yakisoba sauce", "okonomiyaki sauce", "stir fry sauce", "oyster sauce",
-      "maggi seasoning", "maggi sauce", "maggi liquid seasoning", "gochujang", "kochujang",
-      "black bean sauce", "black bean garlic sauce", "cocoa krispy", "krispy treat", "krispy kreme",
-      "browny", "blondie", "blondy", "twinkie", "twinky", "rice crispy", "madeleine", "panini",
-      "pop tart"
+      "breading", "breaded", "shake bake", "tempura", "roux", "cream mushroom", "cream chicken",
+      "cream celery", "cream potato", "cream shrimp", "cream broccoli", "cream onion soup",
+      "cream asparagus", "cream cauliflower", "golden mushroom soup", "cream soup", "soya sauce",
+      "shoyu", "kecap", "ketjap", "ponzu", "mentsuyu", "tsuyu", "eel sauce", "unagi sauce",
+      "sukiyaki sauce", "yakitori sauce", "yakitori tare", "bulgogi sauce", "yakisoba sauce",
+      "okonomiyaki sauce", "stir fry sauce", "oyster sauce", "maggi seasoning", "maggi sauce",
+      "maggi liquid seasoning", "gochujang", "kochujang", "black bean sauce",
+      "black bean garlic sauce", "cocoa krispy", "krispy treat", "krispy kreme", "browny",
+      "blondie", "blondy", "twinkie", "twinky", "rice crispy", "madeleine", "panini", "pop tart",
+      "baking mix", "cornmeal mix", "corn meal mix", "self rising cornmeal",
+      "self rising corn meal", "self rising white cornmeal", "self rising yellow cornmeal",
+      "self rising white corn meal", "self rising yellow corn meal", "kikkoman"
     ],
     "exceptions": [
       "rice flour", "almond flour", "coconut flour", "corn flour", "rice vermicelli",
@@ -136,29 +139,32 @@
       "cake decorating", "cake decoration", "cake sprinkle", "cake board", "cake stand",
       "cake ring", "cake topper", "cake tofu", "cake firm tofu", "cake soft tofu",
       "cake silken tofu", "tofu cake", "bean curd cake", "cake german sweet chocolate",
-      "cake sweet chocolate", "cake baking chocolate", "cake unsweetened chocolate",
-      "flourless chocolate cake", "flourless cake", "cookie sheet", "cooky sheet", "cookie cutter",
-      "cooky cutter", "cookie scoop", "cookie press", "cookie stamp", "cookie mold",
-      "meringue cooky", "meringue cookie", "macaroon cooky", "macaroon cookie", "amaretti cooky",
-      "amaretti cookie", "muffin pan", "muffin liner", "muffin paper", "muffin mold", "brownie pan",
-      "waffle iron", "waffle maker", "waffle fry", "crepe pan", "pancake syrup", "pancake turner",
-      "jelly roll pan", "roll sausage", "roll pork sausage", "roll breakfast sausage",
-      "roll hot sausage", "roll jimmy dean", "roll bob evan", "roll lean pork sausage",
-      "fruit roll", "tootsie roll", "paper towel", "kitchen roll", "roll kitchen",
-      "roll garlic cheese", "garlic cheese roll", "roll jalapeno cheese", "roll kraft",
-      "roll sharp cheese", "roll butter", "roll fondant", "roll ball", "polenta roll", "chuck roll",
-      "pork roll", "sushi roll", "hand roll", "summer roll", "rice roll", "salt crust",
-      "toast coconut", "toast nut", "toast seed", "toast sesame", "potato chip crumb", "chip crumb",
-      "pork rind crumb", "licorice root", "licorice powder", "licorice extract", "paper muffin",
-      "sour cream chicken", "sour cream potato", "sour cream mushroom", "sour cream celery",
-      "sour cream broccoli", "cabbage roll", "california roll", "lettuce roll", "without crust",
-      "own crust", "cauliflower crust", "potato crust", "parmesan crust", "pepper crust",
-      "peppercorn crust", "cake frosting", "cake icing", "dumpling squash", "rice dumpling",
-      "mochi dumpling", "meatloaf muffin", "quinoa tabbouleh", "buckwheat tabbouleh",
-      "cauliflower tabbouleh", "flourless chocolate cupcake", "flourless cupcake", "poulet roti",
-      "waffle syrup", "licorice flavored", "licorice flavor", "browny pan", "tortilla chip",
-      "panini press", "panini maker", "panini grill", "madeleine pan", "madeleine mold",
-      "madeleine baking"
+      "cake sweet chocolate", "cake baking chocolate", "cake unsweetened chocolate", "cookie sheet",
+      "cooky sheet", "cookie cutter", "cooky cutter", "cookie scoop", "cookie press",
+      "cookie stamp", "cookie mold", "meringue cooky", "meringue cookie", "macaroon cooky",
+      "macaroon cookie", "amaretti cooky", "amaretti cookie", "muffin pan", "muffin liner",
+      "muffin paper", "muffin mold", "brownie pan", "waffle iron", "waffle maker", "waffle fry",
+      "crepe pan", "pancake syrup", "pancake turner", "jelly roll pan", "roll sausage",
+      "roll pork sausage", "roll breakfast sausage", "roll hot sausage", "roll jimmy dean",
+      "roll bob evan", "roll lean pork sausage", "fruit roll", "tootsie roll", "paper towel",
+      "kitchen roll", "roll kitchen", "roll garlic cheese", "garlic cheese roll",
+      "roll jalapeno cheese", "roll kraft", "roll sharp cheese", "roll butter", "roll fondant",
+      "roll ball", "polenta roll", "chuck roll", "pork roll", "sushi roll", "hand roll",
+      "summer roll", "rice roll", "salt crust", "toast coconut", "toast nut", "toast seed",
+      "toast sesame", "potato chip crumb", "chip crumb", "pork rind crumb", "licorice root",
+      "licorice powder", "licorice extract", "paper muffin", "sour cream chicken",
+      "sour cream potato", "sour cream mushroom", "sour cream celery", "sour cream broccoli",
+      "cabbage roll", "california roll", "lettuce roll", "without crust", "own crust",
+      "cauliflower crust", "potato crust", "parmesan crust", "pepper crust", "peppercorn crust",
+      "cake frosting", "cake icing", "dumpling squash", "rice dumpling", "mochi dumpling",
+      "meatloaf muffin", "quinoa tabbouleh", "buckwheat tabbouleh", "cauliflower tabbouleh",
+      "poulet roti", "waffle syrup", "licorice flavored", "licorice flavor", "browny pan",
+      "tortilla chip", "panini press", "panini maker", "panini grill", "madeleine pan",
+      "madeleine mold", "madeleine baking", "spaghetti sauce", "pasta sauce", "spaghetti squash",
+      "bread butter pickle", "roll polenta", "roll refrigerated prepared polenta",
+      "roll goat cheese", "cake cream cheese", "bulk roll", "roll eckrich smoked sausage",
+      "roll crumbled sausage", "roll mild pork sausage", "roll deer sausage", "gf baking mix",
+      "pamela baking mix", "kikkoman aji mirin"
     ]
   },
   "soy": {
@@ -171,10 +177,10 @@
       "yellow bean paste", "mentsuyu", "tsuyu", "eel sauce", "unagi sauce", "sukiyaki sauce",
       "yakitori sauce", "yakitori tare", "bulgogi sauce", "yakisoba sauce", "okonomiyaki sauce",
       "stir fry sauce", "maggi seasoning", "maggi sauce", "maggi liquid seasoning", "memmi",
-      "tofutti", "vegenaise"
+      "tofutti", "vegenaise", "kikkoman"
     ],
     "exceptions": [
-      "sunflower lecithin"
+      "sunflower lecithin", "kikkoman aji mirin"
     ]
   },
   "peanut": {
@@ -188,7 +194,8 @@
       "nut", "almond", "walnut", "pecan", "cashew", "pistachio", "hazelnut", "macadamia",
       "pine nut", "brazil nut", "praline", "marzipan", "nutella", "pesto", "almondmilk", "filbert",
       "chestnut", "pignoli", "pignolia", "pinoli", "marcona", "beechnut", "candlenut", "frangipane",
-      "gianduja", "romesco", "amaretti", "frangelico", "nocino", "baklava", "dukkah", "duqqa"
+      "gianduja", "romesco", "amaretti", "frangelico", "nocino", "baklava", "dukkah", "duqqa",
+      "toblerone"
     ],
     "exceptions": [
       "walnut size", "walnut sized", "size walnut", "sized walnut", "water chestnut",
@@ -211,7 +218,8 @@
       "tobiko", "masago", "ikura", "mentaiko", "tarama", "taramasalata", "bottarga", "dashi",
       "hondashi", "katsuobushi", "nam pla", "nuoc mam", "patis", "bagoong", "colatura", "furikake",
       "caesar", "imitation crab", "imitation crabmeat", "crab imitation", "imitation lobster",
-      "sea leg", "surimi", "krab", "kamaboko", "chikuwa", "fishcake", "seafood", "bouillabaisse"
+      "sea leg", "surimi", "krab", "kamaboko", "chikuwa", "fishcake", "seafood", "bouillabaisse",
+      "perrin"
     ],
     "exceptions": [
       "pike peak", "bass ale", "ale bass", "redfish magic", "redfish blackening", "texa caviar",
