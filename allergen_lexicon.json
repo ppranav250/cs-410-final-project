@@ -2,5 +2,30 @@
   "dairy": {
     "terms": ["milk", "butter", "cream", "cheese", "yogurt", "ghee", "whey", "casein", "buttermilk", "half half", "custard", "parmesan", "mozzarella", "cheddar", "ricotta", "feta"],
     "exceptions": ["peanut butter", "almond butter", "cashew butter", "sunflower butter", "apple butter", "cocoa butter", "coconut milk", "coconut cream", "almond milk", "soy milk", "oat milk", "rice milk", "cream tartar", "cream coconut"]
+  },
+  "egg": {
+    "terms": ["egg", "mayonnaise", "mayo", "meringue", "eggnog"]
+  },
+  "wheat": {
+    "terms": ["flour", "wheat", "bread", "breadcrumb", "bread crumb", "panko", "cracker", "pasta", "spaghetti", "macaroni", "noodle", "tortilla", "couscous", "bulgur", "semolina", "barley", "rye", "biscuit", "crouton", "pie crust", "puff pastry", "phyllo", "bisquick", "cake mix", "soy sauce"],
+    "exceptions": ["rice flour", "almond flour", "coconut flour", "corn flour", "rice noodle", "corn tortilla", "rice cracker"]
+  },
+  "soy": {
+    "terms": ["soy", "soybean", "soy sauce", "tofu", "tempeh", "edamame", "miso", "tamari", "soy milk"]
+  },
+  "peanut": {
+    "terms": ["peanut", "peanut butter", "peanut oil"]
+  },
+  "tree_nut": {
+    "terms": ["nut", "almond", "walnut", "pecan", "cashew", "pistachio", "hazelnut", "macadamia", "pine nut", "brazil nut", "praline", "marzipan", "nutella"]
+  },
+  "fish": {
+    "terms": ["fish", "salmon", "tuna", "cod", "tilapia", "halibut", "trout", "anchovy", "sardine", "catfish", "mackerel", "haddock", "snapper", "swordfish", "bass", "fish sauce", "worcestershire"]
+  },
+  "shellfish": {
+    "terms": ["shrimp", "prawn", "crab", "lobster", "crawfish", "crayfish", "clam", "mussel", "oyster", "scallop", "oyster sauce"]
+  },
+  "sesame": {
+    "terms": ["sesame", "sesame oil", "tahini", "hummus", "halvah"]
   }
 }
