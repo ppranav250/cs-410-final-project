@@ -9,6 +9,11 @@ queries in eval/queries.json and reports:
   Strict P@5    share of the top 5 results labelled 2 (ranx "precision@5-l2").
   nDCG@10       graded nDCG over the top 10, with the relevance label (0, 1
                 or 2) as the gain (ranx "ndcg", Jarvelin and Kekalainen).
+  Graded-0      share of all returned top-10 results labelled 0, which the
+                rubric reserves for recipes unrelated to the pantry or
+                containing an avoided allergen; the number of queries with at
+                least one such result is reported alongside. Unlike the
+                violation rate, it does not depend on the allergen lexicon.
   Violation     share of all returned top-10 results whose ingredient lines
                 (allergens.tag_recipe) contain an allergen the query avoids,
                 micro-averaged over every returned result; the number of
@@ -72,13 +77,17 @@ RANX_METRICS = {
 }
 SIGNIFICANCE_METRICS = ["nDCG@10", "P@5"]
 TABLE_HEADER = [
-    "P@5", "Strict P@5", "nDCG@10", "Violation rate", "Queries with violation", "Judged@10",
+    "P@5", "Strict P@5", "nDCG@10", "Graded-0 rate", "Queries graded 0",
+    "Violation rate", "Queries with violation", "Judged@10",
 ]
 
 METRIC_DESCRIPTIONS = [
     "P@5: share of the top 5 results judged relevant; ranx precision counts relevance >= 1 as relevant.",
     "Strict P@5: share of the top 5 results labelled 2.",
     "nDCG@10: graded nDCG over the top 10 with the relevance label (0, 1 or 2) as the gain.",
+    "Graded-0 rate: share of all returned top-10 results labelled 0 (unrelated to the pantry "
+    "or containing an avoided allergen); it does not depend on the allergen lexicon.",
+    "Queries graded 0: number of queries with at least one result labelled 0 in the top 10.",
     "Violation rate: share of all returned top-10 results whose ingredient lines contain an "
     "avoided allergen (allergens.tag_recipe), micro-averaged over every returned result.",
     "Queries with violation: number of queries with at least one such result in the top 10.",
@@ -90,7 +99,7 @@ VIOLATION_CAVEAT = (
     "The violation rate uses the same allergen lexicon as the system's filter, so the full "
     "system's 0 reflects consistency rather than independent verification. The relevance "
     "judgments were made without the lexicon and grade any recipe with an avoided allergen 0, "
-    "so they give a partial independent check."
+    "so the graded-0 rate is the independent measure."
 )
 
 
@@ -283,11 +292,14 @@ def score_system(rankings, queries, judgments, qrels, tagger):
     returned = 0
     violating = 0
     judged = 0
+    graded_zero = 0
     queries_with_violation = 0
+    queries_graded_zero = 0
     for query in queries:
         qid = query["qid"]
         avoid = set(query["avoid"])
         query_has_violation = False
+        query_has_zero = False
         for docid in rankings[qid]:
             returned += 1
             if tagger.allergens(docid) & avoid:
@@ -295,9 +307,16 @@ def score_system(rankings, queries, judgments, qrels, tagger):
                 query_has_violation = True
             if docid in judgments[qid]:
                 judged += 1
+                if judgments[qid][docid] == 0:
+                    graded_zero += 1
+                    query_has_zero = True
         if query_has_violation:
             queries_with_violation += 1
+        if query_has_zero:
+            queries_graded_zero += 1
 
+    scores["Graded-0 rate"] = graded_zero / returned if returned else 0.0
+    scores["Queries graded 0"] = queries_graded_zero
     scores["Violation rate"] = violating / returned if returned else 0.0
     scores["Queries with violation"] = queries_with_violation
     scores["Judged@10"] = judged / returned if returned else 0.0
