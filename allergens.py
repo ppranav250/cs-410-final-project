@@ -1,45 +1,66 @@
-from normalize import normalize_line
-
 import json
+import re
 from pathlib import Path
 
-lexf = Path("allergen_lexicon.json")
+from normalize import normalize_line
+
+LEXICON_PATH = Path(__file__).resolve().parent / "allergen_lexicon.json"
+
+SEGMENT_SPLIT_PATTERN = re.compile(r"[,;/()\[\]]|\bor\b", re.IGNORECASE)
+
+
 def load_lexicon():
-    f=open(lexf)
-    lex=json.load(f)
-    f.close()
-    return lex
-
-def contains_phrase(txt, phr):
-    pad =" " + txt + " "
-    return (" " + phr + " ") in pad
-
-def remove_exceptions(txt, exceptions):
-    pad=" " + txt + " "
-    for e in exceptions:
-        pad =pad.replace(" " + e + " ", " ")
-    return pad.strip()
+    with open(LEXICON_PATH) as lexicon_file:
+        return json.load(lexicon_file)
 
 
-def tag_line(txt, lex, free_of):
+def contains_phrase(text, phrase):
+    padded = " " + text + " "
+    return (" " + phrase + " ") in padded
+
+
+def remove_exceptions(text, exceptions):
+    padded = " " + text + " "
+    for exception in exceptions:
+        padded = padded.replace(" " + exception + " ", " ")
+    return padded.strip()
+
+
+def split_segments(line):
+    """Split an ingredient line into the parts a free-of marker can apply to.
+
+    Lines are split on commas, semicolons, slashes, parentheses, brackets and
+    the word "or", so "milk (or non-dairy alternative)" yields the milk and the
+    alternative as separate segments. "and" is not a separator because it is
+    part of names such as "half and half".
+    """
+    segments = []
+    for segment in SEGMENT_SPLIT_PATTERN.split(line):
+        if segment.strip() != "":
+            segments.append(segment)
+    return segments
+
+
+def tag_line(text, lex, free_of):
     found = set()
-    for allerg in lex:
-        if allerg in free_of:
+    for allergen in lex:
+        if allergen in free_of:
             continue
-        check=txt
-        if "exceptions" in lex[allerg]:
-            check = remove_exceptions(txt, lex[allerg]["exceptions"])
-        for t in lex[allerg]["terms"]:
-            if contains_phrase(check, t):
-                found.add(allerg)
+        checked_text = text
+        if "exceptions" in lex[allergen]:
+            checked_text = remove_exceptions(text, lex[allergen]["exceptions"])
+        for term in lex[allergen]["terms"]:
+            if contains_phrase(checked_text, term):
+                found.add(allergen)
                 break
     return found
 
+
 def tag_recipe(ingredients, lex):
-    allergs=set()
+    """Return the allergens present in any segment of any ingredient line."""
+    allergens = set()
     for line in ingredients:
-        txt, free_of=normalize_line(line)
-        found = tag_line(txt, lex, free_of)
-        for a in found:
-            allergs.add(a)
-    return allergs
+        for segment in split_segments(line):
+            text, free_of = normalize_line(segment)
+            allergens.update(tag_line(text, lex, free_of))
+    return allergens
