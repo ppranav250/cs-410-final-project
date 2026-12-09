@@ -1,5 +1,6 @@
 import argparse
 import json
+import numbers
 from pathlib import Path
 
 from pyserini.search.lucene import LuceneSearcher
@@ -154,7 +155,7 @@ def pantry_coverage(ingredients, pantry_items):
 
 
 def require_int(name, value):
-    if isinstance(value, bool) or not isinstance(value, int):
+    if isinstance(value, bool) or not isinstance(value, numbers.Integral):
         raise TypeError(f"{name} must be an integer, got {value!r}")
 
 
@@ -176,7 +177,7 @@ def validate_search_args(lexicon, avoid, k, alpha, pool):
     require_int("pool", pool)
     if not 1 <= pool <= MAX_POOL:
         raise ValueError(f"pool must be between 1 and {MAX_POOL}, got {pool}")
-    if isinstance(alpha, bool) or not isinstance(alpha, (int, float)):
+    if isinstance(alpha, bool) or not isinstance(alpha, numbers.Real):
         raise TypeError(f"alpha must be a number, got {alpha!r}")
     if not 0 <= alpha <= 1:
         raise ValueError(f"alpha must be between 0 and 1, got {alpha}")
@@ -193,6 +194,9 @@ def search(searcher, recipes, lexicon, pantry_text, avoid,
     divided by the highest score among the surviving candidates.
     """
     validate_search_args(lexicon, avoid, k, alpha, pool)
+    k = int(k)
+    pool = int(pool)
+    alpha = float(alpha)
 
     pantry_items = normalize_pantry(pantry_text)
     if not pantry_items:

@@ -37,13 +37,29 @@ FILLER_WORDS = {
     "s", "r", "x",
 }
 
-UNICODE_DASHES = str.maketrans("\u2010\u2011\u2012\u2013\u2014\u2015\u2212", "-------")
+UNICODE_REPLACEMENTS = str.maketrans({
+    "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u2015": "-",
+    "\u2212": "-", "\u2122": " ", "\u2120": " ", "\u00ae": " ", "\u00a9": " ",
+})
 
-HALF_AND_HALF_PATTERN = re.compile(
-    r"\bhalf[\s-]*(?:and|&|/|['‘’]?n['‘’]?)[\s-]*half\b", re.IGNORECASE
-)
+CONJUNCTION = r"[\s-]*(?:and|&|/|['‘’]?[\s-]*n[\s-]*['‘’]?)[\s-]*"
 
-NOT_RANGE = r"(?![\s-]*range\b)"
+# Product names that contain a word or symbol separating ingredients get one
+# form without it, so that splitting a line into phrases keeps them whole.
+CANONICAL_PHRASES = [
+    (re.compile(r"\bhalf" + CONJUNCTION + r"half\b", re.IGNORECASE), "half-half"),
+    (re.compile(r"\bbread" + CONJUNCTION + r"butter(?=[\s-]*pickl)", re.IGNORECASE),
+     "bread-butter"),
+    (re.compile(r"\bshake" + CONJUNCTION + r"bake\b", re.IGNORECASE), "shake-bake"),
+    (re.compile(r"\bblack[\s-]+beans?[\s-]*(?:and|&)[\s-]*garlic[\s-]+sauce\b", re.IGNORECASE),
+     "black bean garlic sauce"),
+]
+
+PHRASE_SEPARATORS = re.compile(r"[,;/()\[\]&\n]|\b(?:or|and|plus|with)\b", re.IGNORECASE)
+
+NOT_RANGE = r"(?![\s-]*ranges?\b)"
+
+NEGATION = r"\b(?:no|without)[\s-]+"
 
 FREE_OF_MARKERS = [
     (re.compile(r"\bnon[\s-]*dairy\b"), "dairy"),
@@ -55,7 +71,24 @@ FREE_OF_MARKERS = [
     (re.compile(r"\bnut[\s-]*free\b" + NOT_RANGE), "tree_nut"),
     (re.compile(r"\bsoy[\s-]*free\b" + NOT_RANGE), "soy"),
     (re.compile(r"\bsesame[\s-]*free\b" + NOT_RANGE), "sesame"),
+    (re.compile(NEGATION + r"(?:dairy|milk|cheese|butter)\b"), "dairy"),
+    (re.compile(NEGATION + r"eggs?\b"), "egg"),
+    (re.compile(NEGATION + r"(?:flour|wheat|gluten)\b"), "wheat"),
+    (re.compile(NEGATION + r"peanuts?\b"), "peanut"),
+    (re.compile(NEGATION + r"nuts?\b"), "tree_nut"),
+    (re.compile(NEGATION + r"soy\b"), "soy"),
+    (re.compile(NEGATION + r"sesame\b"), "sesame"),
+    (re.compile(NEGATION + r"fish\b"), "fish"),
+    (re.compile(NEGATION + r"shellfish\b"), "shellfish"),
+    (re.compile(r"\b(?:dairy|milk|cheese|butter)less\b"), "dairy"),
+    (re.compile(r"\beggless\b"), "egg"),
+    (re.compile(r"\bflourless\b"), "wheat"),
+    (re.compile(r"\bnutless\b"), "tree_nut"),
 ]
+
+ANY_FREE_OF_MARKER = re.compile("|".join(pattern.pattern for pattern, _ in FREE_OF_MARKERS))
+
+NON_LETTERS = re.compile(r"[^a-z ]")
 
 
 def fold_to_ascii(text):
@@ -64,8 +97,12 @@ def fold_to_ascii(text):
     "crème fraîche" becomes "creme fraiche" and "dairy–free" becomes
     "dairy-free". Compatibility characters are decomposed too, so "½" becomes
     "1⁄2", whose fraction slash later normalizes away like any punctuation.
+    Trademark and copyright signs become spaces, so "Bisquick™" does not
+    turn into "BisquickTM".
     """
-    text = text.translate(UNICODE_DASHES)
+    if text.isascii():
+        return text
+    text = text.translate(UNICODE_REPLACEMENTS)
     kept = []
     for char in unicodedata.normalize("NFKD", text):
         if not unicodedata.combining(char):
@@ -74,22 +111,44 @@ def fold_to_ascii(text):
 
 
 def standardize(text):
-    """Fold text to ASCII and give every spelling of half-and-half one form.
+    """Fold text to ASCII and give multi-word product names one form each.
 
-    The single form "half-half" contains no word or symbol that separates
-    ingredients, and normalizes to "half half".
+    Every spelling of half-and-half becomes "half-half", and likewise for
+    bread-and-butter pickles, Shake 'n Bake and black bean and garlic sauce.
+    The resulting forms contain no word or symbol that split_phrases splits
+    on. Standardizing standardized text changes nothing.
     """
     text = fold_to_ascii(text)
-    return HALF_AND_HALF_PATTERN.sub("half-half", text)
+    for pattern, replacement in CANONICAL_PHRASES:
+        text = pattern.sub(replacement, text)
+    return text
+
+
+def split_phrases(text):
+    """Split standardized text into the phrases that name separate ingredients.
+
+    Text is split on commas, semicolons, slashes, parentheses, brackets,
+    newlines, "&" and the words "or", "and", "plus" and "with". Phrases that
+    contain only whitespace are dropped.
+    """
+    phrases = []
+    for phrase in PHRASE_SEPARATORS.split(text):
+        if phrase.strip() != "":
+            phrases.append(phrase)
+    return phrases
 
 
 def find_free_of(text):
     """Remove free-of markers such as "gluten-free" from lowercase text.
 
+    Markers are "X-free", "non-dairy", "egg replacer", negations such as "no
+    eggs" or "without butter", and words such as "eggless" or "flourless".
     Returns the text with each marker replaced by a space and the set of
     allergens the markers declare absent. "free-range" is not a marker.
     """
     free_of = set()
+    if not ANY_FREE_OF_MARKER.search(text):
+        return text, free_of
     for pattern, allergen in FREE_OF_MARKERS:
         if pattern.search(text):
             free_of.add(allergen)
@@ -111,15 +170,13 @@ def singularize(word):
     return word
 
 
-def normalize_line(line):
-    """Reduce an ingredient line to lowercase singular food words.
+def normalize_standardized(text):
+    """Normalize text that standardize has already processed.
 
-    Returns (text, free_of), where free_of is the set of allergens declared
-    absent by markers such as "dairy-free" found in the line.
+    Returns the same (text, free_of) pair as normalize_line.
     """
-    text = standardize(line).lower()
-    text, free_of = find_free_of(text)
-    text = re.sub(r"[^a-z ]", " ", text)
+    text, free_of = find_free_of(text.lower())
+    text = NON_LETTERS.sub(" ", text)
     kept = []
     for word in text.split():
         word = singularize(word)
@@ -129,10 +186,24 @@ def normalize_line(line):
     return " ".join(kept), free_of
 
 
+def normalize_line(line):
+    """Reduce an ingredient line to lowercase singular food words.
+
+    Returns (text, free_of), where free_of is the set of allergens declared
+    absent by markers such as "dairy-free" found in the line.
+    """
+    return normalize_standardized(standardize(line))
+
+
 def normalize_pantry(text):
+    """Split pantry text into normalized items.
+
+    Items are separated like the phrases of an ingredient line, so "milk and
+    eggs" gives two items while "half and half" stays one.
+    """
     items = []
-    for part in re.split(r"[,;\n]", standardize(text)):
-        cleaned, _ = normalize_line(part)
+    for phrase in split_phrases(standardize(text)):
+        cleaned, _ = normalize_standardized(phrase)
         if cleaned != "":
             items.append(cleaned)
     return items
