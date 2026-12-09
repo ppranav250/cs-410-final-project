@@ -1,5 +1,6 @@
 {
   "dairy": {
-    "terms": ["milk", "butter", "cream", "cheese", "yogurt", "ghee", "whey", "casein", "buttermilk", "half half", "custard", "parmesan", "mozzarella", "cheddar", "ricotta", "feta"]
+    "terms": ["milk", "butter", "cream", "cheese", "yogurt", "ghee", "whey", "casein", "buttermilk", "half half", "custard", "parmesan", "mozzarella", "cheddar", "ricotta", "feta"],
+    "exceptions": ["peanut butter", "almond butter", "cashew butter", "sunflower butter", "apple butter", "cocoa butter", "coconut milk", "coconut cream", "almond milk", "soy milk", "oat milk", "rice milk", "cream tartar", "cream coconut"]
   }
 }

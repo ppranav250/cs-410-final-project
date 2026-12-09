@@ -12,11 +12,21 @@ def contains_phrase(txt, phr):
     pad =" " + txt + " "
     return (" " + phr + " ") in pad
 
+def remove_exceptions(txt, exceptions):
+    pad=" " + txt + " "
+    for e in exceptions:
+        pad =pad.replace(" " + e + " ", " ")
+    return pad.strip()
+
+
 def tag_line(txt, lex):
     found = set()
     for allerg in lex:
+        check=txt
+        if "exceptions" in lex[allerg]:
+            check = remove_exceptions(txt, lex[allerg]["exceptions"])
         for t in lex[allerg]["terms"]:
-            if contains_phrase(txt, t):
+            if contains_phrase(check, t):
                 found.add(allerg)
                 break
     return found
