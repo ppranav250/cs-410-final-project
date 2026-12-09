@@ -2,7 +2,7 @@
 
 For each query in eval/queries.json, the top 10 recipes of the BM25 baseline
 and of the full system at every alpha in SWEEP_ALPHAS are pooled. Every pooled
-recipe becomes one row of a CSV sheet for a human annotator, with the
+recipe becomes one row of a CSV sheet for an annotator, with the
 relevance column left blank. Within a query the rows are shuffled with a seed
 derived from the qid, so row order does not reveal which system retrieved a
 recipe.
@@ -40,13 +40,17 @@ SHEET_COLUMNS = [
 QUERY_FIELDS = ["qid", "pantry", "avoid", "description"]
 
 RELEVANCE_GUIDELINES = """\
-Judging guidelines (fill the relevance column with 0, 1 or 2):
-  2 = a dish the user could reasonably make now: most main ingredients are in
-      the pantry and no ingredient contains an avoided allergen.
-  1 = relevant, but needs several missing main ingredients, or is a side,
-      sauce or component rather than a dish.
-  0 = unrelated to the pantry, or contains an avoided allergen (check the
-      ingredients column, not just the title)."""
+Judging guidelines (fill the relevance column with 0, 1 or 2). Judge only from
+the pantry, the allergens to avoid and the recipe's ingredients:
+  2 = a good match for the pantry and the restrictions: a dish the user could
+      reasonably make now. Most main ingredients are in the pantry (staples
+      such as salt, pepper, water, oil and common spices may be assumed) and
+      no ingredient contains an avoided allergen.
+  1 = a partial match: relevant and free of avoided allergens, but needs
+      several missing main ingredients, or is a side, sauce or component
+      rather than a dish.
+  0 = not useful: unrelated to the pantry, or any ingredient contains an
+      avoided allergen. An allergen violation is always 0."""
 
 
 class QueryFileError(Exception):

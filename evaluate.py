@@ -1,4 +1,4 @@
-"""Evaluate the BM25 baseline and the full system against human judgments.
+"""Evaluate the BM25 baseline and the full system against relevance judgments.
 
 Reads the completed judgment sheet (the sheet written by make_queries.py with
 every relevance cell filled in with 0, 1 or 2), runs every system on the
@@ -88,8 +88,9 @@ METRIC_DESCRIPTIONS = [
 
 VIOLATION_CAVEAT = (
     "The violation rate uses the same allergen lexicon as the system's filter, so the full "
-    "system's 0 reflects consistency rather than independent verification; allergen violations "
-    "are also covered by human judgment, since relevance 0 includes recipes with an avoided allergen."
+    "system's 0 reflects consistency rather than independent verification. The relevance "
+    "judgments were made without the lexicon and grade any recipe with an avoided allergen 0, "
+    "so they give a partial independent check."
 )
 
 
@@ -151,13 +152,14 @@ def cell(row, index):
     return ""
 
 
-def read_judgments(path, query_ids):
-    """Read and validate the judgment sheet.
+def read_judgments(path, query_ids, require_every_query=True):
+    """Read and validate a judgment sheet.
 
     Returns a dict qid -> {docid: label}. Raises JudgmentError listing every
     problem found: missing columns, blank or invalid labels, blank ids,
-    unknown or duplicated (qid, docid) pairs and queries with no judgments.
-    Rows whose cells are all blank are skipped.
+    unknown or duplicated (qid, docid) pairs and, when require_every_query is
+    true, queries with no judgments. Rows whose cells are all blank are
+    skipped.
     """
     text = read_sheet_text(path)
     if text.strip() == "":
@@ -213,9 +215,10 @@ def read_judgments(path, query_ids):
             continue
         query_judgments[docid] = label
 
-    for qid in query_ids:
-        if qid not in judgments:
-            problems.append(f"qid={qid}: no judgments")
+    if require_every_query:
+        for qid in query_ids:
+            if qid not in judgments:
+                problems.append(f"qid={qid}: no judgments")
 
     if problems:
         raise JudgmentError(f"{path}: {len(problems)} problem(s):\n  " + "\n  ".join(problems))
@@ -404,7 +407,7 @@ def build_report(main_table, test_table, sweep_table, query_count, judged_count)
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Score the baseline, the full system and an alpha sweep against human judgments."
+        description="Score the baseline, the full system and an alpha sweep against relevance judgments."
     )
     parser.add_argument("--judgments", type=Path, default=DEFAULT_JUDGMENTS,
                         help="completed judgment sheet (CSV)")
