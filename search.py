@@ -4,7 +4,7 @@ from pathlib import Path
 
 from pyserini.search.lucene import LuceneSearcher
 
-from allergens import contains_phrase, load_lexicon, tag_recipe
+from allergens import contains_phrase, load_lexicon, recipe_allergens
 from normalize import normalize_line, normalize_pantry
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -18,8 +18,8 @@ STAPLE_MODIFIERS = {
     "black pepper": {"ground", "cracked", "coarse"},
     "pepper": {"ground", "cracked", "coarse"},
     "salt": {"kosher", "sea", "coarse", "table", "ground"},
-    "water": {"boiling", "hot", "cold"},
-    "ice": {"cube", "cracked"},
+    "water": {"boiling", "hot"},
+    "ice": {"cracked"},
 }
 
 DEFAULT_K = 10
@@ -48,6 +48,8 @@ def bm25_search(searcher, query, k):
 def filter_allergens(hits, recipes, lexicon, avoid, allergen_cache=None):
     """Keep only hits whose recipe contains none of the allergens in avoid.
 
+    A recipe contains an allergen if its ingredients or its title name it.
+
     allergen_cache, if given, maps docid to the recipe's allergen set; it is
     read before tagging a recipe and filled with every recipe tagged here.
     """
@@ -59,7 +61,7 @@ def filter_allergens(hits, recipes, lexicon, avoid, allergen_cache=None):
     kept = []
     for docid, score in hits:
         if docid not in allergen_cache:
-            allergen_cache[docid] = tag_recipe(recipes[docid]["ingredients"], lexicon)
+            allergen_cache[docid] = recipe_allergens(recipes[docid], lexicon)
         allergens = allergen_cache[docid]
         has_avoided = False
         for allergen in avoid:
@@ -113,7 +115,7 @@ def is_staple(text):
 
 def matches_pantry(text, pantry_items):
     for item in pantry_items:
-        if contains_phrase(text, item) or contains_phrase(item, text):
+        if contains_phrase(text, item):
             return True
     return False
 
@@ -124,9 +126,12 @@ def pantry_coverage(ingredients, pantry_items):
     pantry_items must already be normalized, as returned by normalize_pantry.
 
     Returns (coverage, missing), where coverage is the fraction of countable
-    ingredient lines matched by some pantry item and missing lists the
-    original text of the unmatched lines. Staples (salt, pepper, water, ice
-    and common variants such as kosher salt or boiling water) and lines that
+    ingredient lines covered by the pantry and missing lists the original
+    text of the uncovered lines. A line is covered when some pantry item
+    appears in it as a whole-word phrase, so "butter" covers "1 cup unsalted
+    butter" but "peanut butter" does not cover "1 cup butter", and "egg
+    noodle" does not cover "2 eggs". Staples (salt, pepper, water, ice and
+    common variants such as kosher salt or boiling water) and lines that
     normalize to nothing are not counted. A recipe with no countable lines
     gets a coverage of 0.0 so that degenerate recipes are not ranked above
     real matches.
@@ -148,18 +153,31 @@ def pantry_coverage(ingredients, pantry_items):
     return matched / countable, missing
 
 
+def require_int(name, value):
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{name} must be an integer, got {value!r}")
+
+
 def validate_search_args(lexicon, avoid, k, alpha, pool):
-    if isinstance(avoid, str):
-        raise ValueError(
-            f"avoid must be a list of allergen names, not the string {avoid!r}"
+    if not isinstance(avoid, (list, tuple, set, frozenset)):
+        raise TypeError(
+            f"avoid must be a list, tuple or set of allergen names, got {avoid!r}"
         )
     for allergen in avoid:
+        if not isinstance(allergen, str):
+            raise TypeError(f"avoid must contain allergen names as strings, got {allergen!r}")
         if allergen not in lexicon:
-            raise ValueError(f"Unknown allergen: {allergen}")
+            raise ValueError(
+                f"unknown allergen {allergen!r}, expected one of: {', '.join(lexicon)}"
+            )
+    require_int("k", k)
     if k < 1:
         raise ValueError(f"k must be at least 1, got {k}")
-    if pool < 1:
-        raise ValueError(f"pool must be at least 1, got {pool}")
+    require_int("pool", pool)
+    if not 1 <= pool <= MAX_POOL:
+        raise ValueError(f"pool must be between 1 and {MAX_POOL}, got {pool}")
+    if isinstance(alpha, bool) or not isinstance(alpha, (int, float)):
+        raise TypeError(f"alpha must be a number, got {alpha!r}")
     if not 0 <= alpha <= 1:
         raise ValueError(f"alpha must be between 0 and 1, got {alpha}")
 
@@ -168,10 +186,11 @@ def search(searcher, recipes, lexicon, pantry_text, avoid,
            k=DEFAULT_K, alpha=DEFAULT_ALPHA, pool=DEFAULT_POOL):
     """Retrieve, allergen-filter and re-rank recipes for a pantry.
 
-    pool is the initial number of BM25 candidates; it grows up to MAX_POOL
-    when too few candidates survive allergen filtering. Each result's score
-    is alpha * bm25 + (1 - alpha) * coverage, where bm25 is the raw BM25
-    score divided by the highest score among the surviving candidates.
+    pool is the initial number of BM25 candidates and may not exceed
+    MAX_POOL; the pool doubles, up to MAX_POOL, while fewer than k candidates
+    survive allergen filtering. Each result's score is
+    alpha * bm25 + (1 - alpha) * coverage, where bm25 is the raw BM25 score
+    divided by the highest score among the surviving candidates.
     """
     validate_search_args(lexicon, avoid, k, alpha, pool)
 
@@ -232,6 +251,25 @@ def positive_int(value):
     return number
 
 
+def pool_size(value):
+    number = positive_int(value)
+    if number > MAX_POOL:
+        raise argparse.ArgumentTypeError(f"expected at most {MAX_POOL}, got {value!r}")
+    return number
+
+
+def unit_weight(value):
+    try:
+        number = float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f"expected a number between 0 and 1, got {value!r}"
+        ) from None
+    if not 0 <= number <= 1:
+        raise argparse.ArgumentTypeError(f"expected a number between 0 and 1, got {value!r}")
+    return number
+
+
 def main():
     lexicon = load_lexicon()
     parser = argparse.ArgumentParser(
@@ -243,15 +281,11 @@ def main():
                         help="allergens to exclude")
     parser.add_argument("--k", type=positive_int, default=DEFAULT_K,
                         help="number of results to show")
-    parser.add_argument("--alpha", type=float, default=DEFAULT_ALPHA,
+    parser.add_argument("--alpha", type=unit_weight, default=DEFAULT_ALPHA,
                         help="weight of BM25 relative to pantry coverage, between 0 and 1")
-    parser.add_argument("--pool", type=positive_int, default=DEFAULT_POOL,
-                        help="initial number of BM25 candidates to re-rank")
+    parser.add_argument("--pool", type=pool_size, default=DEFAULT_POOL,
+                        help=f"initial number of BM25 candidates to re-rank, at most {MAX_POOL}")
     args = parser.parse_args()
-    try:
-        validate_search_args(lexicon, args.avoid, args.k, args.alpha, args.pool)
-    except ValueError as error:
-        parser.error(str(error))
 
     searcher = LuceneSearcher(str(INDEX_DIR))
     recipes = load_recipes()
