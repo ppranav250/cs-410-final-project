@@ -1,29 +1,31 @@
 {
   "dairy": {
-    "terms": ["milk", "butter", "cream", "cheese", "yogurt", "ghee", "whey", "casein", "buttermilk", "half half", "custard", "parmesan", "mozzarella", "cheddar", "ricotta", "feta"],
-    "exceptions": ["peanut butter", "almond butter", "cashew butter", "sunflower butter", "apple butter", "cocoa butter", "coconut milk", "coconut cream", "almond milk", "soy milk", "oat milk", "rice milk", "cream tartar", "cream coconut"]
+    "terms": ["milk", "butter", "cream", "cheese", "yogurt", "ghee", "whey", "casein", "buttermilk", "half half", "custard", "parmesan", "parmigiano", "pecorino", "romano", "mozzarella", "cheddar", "ricotta", "feta", "mascarpone", "gorgonzola", "brie", "gruyere", "provolone", "fontina", "gouda", "havarti", "asiago", "paneer", "kefir", "creme fraiche", "pesto"],
+    "exceptions": ["peanut butter", "almond butter", "cashew butter", "sunflower butter", "apple butter", "cocoa butter", "coconut milk", "coconut cream", "almond milk", "soy milk", "oat milk", "rice milk", "cream tartar", "cream coconut", "cream soda", "butter bean", "cheese cloth", "romano bean", "water kefir"]
   },
   "egg": {
     "terms": ["egg", "mayonnaise", "mayo", "meringue", "eggnog"]
   },
   "wheat": {
-    "terms": ["flour", "wheat", "bread", "breadcrumb", "bread crumb", "panko", "cracker", "pasta", "spaghetti", "macaroni", "noodle", "tortilla", "couscous", "bulgur", "semolina", "barley", "rye", "biscuit", "crouton", "pie crust", "puff pastry", "phyllo", "bisquick", "cake mix", "soy sauce", "pie shell", "pastry shell", "pastry", "dough"],
-    "exceptions": ["rice flour", "almond flour", "coconut flour", "corn flour", "rice noodle", "corn tortilla", "rice cracker"]
+    "terms": ["flour", "wheat", "bread", "breadcrumb", "bread crumb", "panko", "cracker", "pasta", "spaghetti", "macaroni", "noodle", "tortilla", "couscous", "bulgur", "semolina", "barley", "rye", "biscuit", "crouton", "pie crust", "puff pastry", "phyllo", "filo", "fillo", "bisquick", "cake mix", "soy sauce", "pie shell", "pastry shell", "pastry", "dough", "pretzel", "graham", "wonton", "pita", "bagel", "croissant", "breadstick", "matzo", "matzah", "ladyfinger", "wafer", "oreo", "seitan", "linguine", "linguini", "fettuccine", "fettucine", "fettuccini", "fettucini", "penne", "vermicelli", "orzo", "lasagna", "lasagne", "ravioli", "tortellini", "ziti", "rigatoni", "rotini", "fusilli", "farfalle", "manicotti", "orecchiette", "gnocchi", "udon", "ramen", "teriyaki", "hoisin"],
+    "exceptions": ["rice flour", "almond flour", "coconut flour", "corn flour", "rice vermicelli", "vermicelli rice noodle", "rice noodle vermicelli", "bean thread vermicelli", "rice noodle", "corn tortilla", "rice cracker", "pretzel salt", "bread machine", "rice wafer", "wafer paper"]
   },
   "soy": {
-    "terms": ["soy", "soybean", "soy sauce", "tofu", "tempeh", "edamame", "miso", "tamari", "soy milk"]
+    "terms": ["soy", "soybean", "soy sauce", "tofu", "tempeh", "edamame", "miso", "tamari", "soy milk", "teriyaki", "hoisin"]
   },
   "peanut": {
     "terms": ["peanut", "peanut butter", "peanut oil"]
   },
   "tree_nut": {
-    "terms": ["nut", "almond", "walnut", "pecan", "cashew", "pistachio", "hazelnut", "macadamia", "pine nut", "brazil nut", "praline", "marzipan", "nutella"]
+    "terms": ["nut", "almond", "walnut", "pecan", "cashew", "pistachio", "hazelnut", "macadamia", "pine nut", "brazil nut", "praline", "marzipan", "nutella", "pesto"],
+    "exceptions": ["walnut size", "walnut sized"]
   },
   "fish": {
-    "terms": ["fish", "salmon", "tuna", "cod", "tilapia", "halibut", "trout", "anchovy", "sardine", "catfish", "mackerel", "haddock", "snapper", "swordfish", "bass", "fish sauce", "worcestershire"]
+    "terms": ["fish", "salmon", "tuna", "cod", "tilapia", "halibut", "trout", "anchovy", "sardine", "catfish", "mackerel", "haddock", "snapper", "swordfish", "bass", "bonito", "fish sauce", "worcestershire"]
   },
   "shellfish": {
-    "terms": ["shrimp", "prawn", "crab", "lobster", "crawfish", "crayfish", "clam", "mussel", "oyster", "scallop", "oyster sauce"]
+    "terms": ["shellfish", "shrimp", "prawn", "crab", "crabmeat", "lobster", "crawfish", "crayfish", "langostino", "clam", "mussel", "oyster", "scallop", "oyster sauce"],
+    "exceptions": ["oyster mushroom", "king oyster", "oyster cracker", "crab boil"]
   },
   "sesame": {
     "terms": ["sesame", "sesame oil", "tahini", "hummus", "halvah"]
