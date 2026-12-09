@@ -1,0 +1,16 @@
+Relevance rubric for eval/judgments.csv
+
+Grades: 2 = good match for the pantry and the restrictions, 1 = partial match, 0 = not useful.
+Judge only from the pantry, the allergens to avoid and the recipe's ingredients.
+
+Rules
+
+A. Allergen violations (a violation always means relevance 0)
+ 1. An ingredient line that names the allergen, or a food made from it by definition, is a violation: butter, cheese, cream, milk -> dairy; pasta, noodles, bread, breadcrumbs, crackers, flour (unless a non-wheat or gluten-free flour) -> wheat; soy sauce -> soy and wheat; tofu, miso, edamame -> soy; mayonnaise, Egg Beaters/egg substitute -> egg; Worcestershire, anchovy, fish sauce -> fish; oyster sauce, clam juice, shrimp paste -> shellfish; pesto -> tree_nut; tahini -> sesame.
+ 2. Packaged or prepared products named without their own ingredients (condensed or canned soups, soup/dip/seasoning mixes, gravy, bouillon, broth, stock, dressings, margarine, BBQ sauce, curry paste, fresh or filled pasta, mashed potatoes, rice mixes, imitation crab, seasoned nori...): a violation ONLY if the standard best-selling US version of that product declares the avoided allergen as an ingredient on its label, and you are reasonably confident of that. If you are not reasonably confident, it is NOT a violation. Highly refined soybean oil does not count as soy; soy lecithin and soy protein do count as soy. "May contain" or cross-contact never counts.
+ 3. Optional ingredients, and "A or B" lines where one choice is allergen-free, are NOT violations: judge the dish made without the optional allergen ingredient, or with the safe choice.
+ 4. An allergen that is not on the row's avoid list is never a violation.
+B. 2 versus 1 (only for rows with no violation)
+ - 2 = a full dish (not a side, sauce, dip, drink or component) with at most one main ingredient missing from the pantry. Staples (salt, pepper, water, cooking oil, sugar, common dried herbs and spices) never count as missing. A close substitute of the same kind counts as present (stew beef for ground beef, turkey for chicken).
+ - 1 = relevant to the pantry but two or more main ingredients missing, or a side, sauce, dip or component.
+ - 0 = unrelated to the pantry (shares no main ingredient with it), or a violation.

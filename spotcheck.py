@@ -1,14 +1,14 @@
 """Create and score a blind spot-check of the relevance judgments.
 
-The relevance labels in eval/judgments.csv were produced by an LLM annotator.
-To measure how far they can be trusted, a fixed random sample of the pooled
-rows is labelled again by the author without seeing the LLM labels, and the
-two label sets are compared.
+The relevance labels in eval/judgments.csv were produced by LLM judges. To
+measure how far they can be trusted, a fixed random sample of the pooled rows
+is labelled again by the author without seeing the LLM labels, and the two
+label sets are compared.
 
   create  writes eval/spotcheck.csv: SAMPLE_SIZE rows drawn from
           eval/judgments_todo.csv with SAMPLE_SEED, relevance left blank.
           The sheet shows only the pantry, the allergens to avoid and the
-          recipe's ingredients, the same fields the LLM annotator saw.
+          recipe's ingredients, the same fields the LLM judges saw.
   score   compares the completed eval/spotcheck.csv with eval/judgments.csv
           and reports exact agreement, Cohen's kappa and the confusion
           matrix, and writes them to eval/agreement.md.

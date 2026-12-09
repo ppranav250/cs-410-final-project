@@ -1,0 +1,160 @@
+qid,docid,violation,grade_if_safe,reason
+q01,r159793,yes,2,Prepared mashed potatoes contain milk and butter (dairy)
+q01,r141837,yes,2,Campbell's condensed tomato soup contains wheat flour
+q01,r070088,yes,2,Campbell's condensed tomato soup contains wheat flour
+q01,r171273,no,2,Lipton Onion Mushroom mix: no confident wheat/milk declaration
+q01,r019001,yes,2,Campbell's condensed tomato soup contains wheat flour
+q01,r017297,yes,2,Campbell's condensed tomato soup contains wheat flour
+q01,r058682,yes,2,Campbell's condensed tomato soup contains wheat flour
+q01,r167067,yes,2,Campbell's condensed tomato soup contains wheat flour
+q01,r167645,no,1,"Jimmy Dean sausage no wheat/dairy; pinto beans, cabbage missing"
+q01,r095379,yes,2,Prepared mashed potatoes contain milk and butter (dairy)
+q01,r082915,yes,2,All-purpose flour (wheat); corn and wine optional
+q02,r134770,no,1,No wheat; meat sauce without pasta is a component
+q02,r125950,no,2,No wheat; only spaghetti squash missing
+q02,r060509,yes,2,Whole wheat spaghetti (wheat)
+q02,r082483,yes,1,Campbell's condensed tomato soup contains wheat flour
+q03,r039641,no,1,Oil-free vinaigrette has no dairy; bean-corn salsa side
+q03,r010383,no,1,Kraft Zesty Lime dressing has no dairy; side salad
+q03,r147514,no,2,No dairy ingredient; only tortillas missing
+q03,r026632,no,2,Knorr Steak Fajitas rice: no confident dairy; steak only missing
+q03,r143380,no,1,No dairy; black bean corn salad is a side
+q04,r046800,yes,2,"Light soy sauce (soy, wheat)"
+q04,r177182,no,2,Velveeta and chicken broth declare no soy/wheat
+q04,r009462,yes,2,Heinz jarred chicken gravy contains wheat flour
+q04,r041146,no,2,Chicken bouillon cube: no confident soy/wheat declaration
+q04,r094075,yes,2,Ben's Original Ready Rice pouch contains soy lecithin
+q04,r084133,yes,2,"Teriyaki sauce and soy sauce (soy, wheat)"
+q04,r107215,no,2,Spices only; optional tikka powder; no soy/wheat
+q04,r037343,yes,2,"Soy sauce and hoisin sauce (soy, wheat)"
+q04,r011194,yes,2,"Soy sauce and hoisin sauce (soy, wheat)"
+q04,r058137,no,2,Country Inn broccoli au gratin rice: not confidently soy/wheat
+q05,r076767,no,1,Imitation crab not confidently soy; many fillings missing
+q05,r051666,yes,1,Sesame seeds (sesame); sesame vinaigrette too
+q05,r150310,no,2,"No soy/sesame; rice, salmon, nori present"
+q05,r188930,no,2,No soy/sesame; mayo egg not avoided
+q05,r131105,no,2,"No soy/sesame; tuna sushi, tuna only missing"
+q05,r169020,yes,2,"Soy sauce listed as garnish, not optional"
+q06,r137163,no,1,Peanut butter not avoided; potato and carrots missing
+q06,r104527,no,2,No dairy/tree nut; only lentils missing
+q06,r090251,no,2,No dairy/tree nut; only squash missing
+q07,r041700,no,1,"Thai Kitchen red curry paste has no fish; beans, rice missing"
+q07,r100654,no,2,Red curry paste fish-free; clams/mussels not avoided
+q07,r083881,no,1,"Yellow curry paste not confidently fish; noodles, chicken missing"
+q08,r121935,no,2,Soy-free; fish sauce fine; garnishes optional
+q08,r175696,no,1,Curry paste soy-free; coconut milk and curry paste missing
+q08,r070806,yes,2,Soy sauce (soy)
+q08,r184384,no,2,No soy/peanut; only green beans missing
+q08,r012609,no,2,No soy/peanut; only coconut milk missing
+q08,r187551,yes,2,Light soy sauce (soy)
+q08,r164363,no,2,Red curry paste soy-free; coconut milk missing
+q08,r060021,no,1,"Green curry paste soy-free; coconut milk, bok choy missing"
+q09,r133031,no,1,No tahini; beets and greens missing
+q09,r180129,no,1,"No sesame; chickpea fritters with salad, many missing"
+q09,r130907,no,2,No sesame; harissa optional; bread only missing
+q10,r104639,no,1,No dairy; small eggplant spread/side
+q10,r131836,no,2,"No dairy; ratatouille, onion only missing"
+q11,r112333,yes,1,Bottled ranch dressing contains egg yolk
+q11,r050791,no,2,Cheese spread option is egg/wheat free
+q11,r070146,no,1,"Ranch dip packet, onion dip: no egg/wheat; side"
+q11,r099036,yes,1,Bottled ranch dressing contains egg yolk
+q11,r117750,yes,2,Campbell's cheddar cheese and cream of potato soups contain wheat
+q11,r149681,no,1,Simply Potatoes has no egg/wheat; side dish
+q12,r190636,no,1,No nuts; buttermilk and chocolate missing
+q12,r160882,yes,1,Peanut butter and peanut butter chips (peanut)
+q12,r055765,yes,1,Crunchy peanut butter (peanut)
+q13,r124454,no,2,Flourless meringue cookies; no wheat
+q13,r023337,yes,1,All-purpose flour (wheat)
+q13,r032551,no,1,Buckwheat flour is not wheat; several mains missing
+q13,r123465,no,2,Sweet rice flour is not wheat
+q13,r160882,yes,1,All-purpose flour (wheat)
+q14,r131715,no,2,No wheat/dairy; ham hock optional
+q14,r100437,no,1,Kraft Golden Italian: no confident wheat/dairy; side salad
+q14,r008353,no,2,Mild curry paste has no wheat/dairy
+q14,r074939,no,1,"Italian sausage no wheat/dairy; sausage, red peppers missing"
+q14,r022276,no,2,Tomato juice is a safe alternative to cream soup
+q14,r110413,no,2,Margarine not confidently dairy; barley is not wheat
+q14,r148494,no,2,Frankfurters not confidently wheat/dairy
+q14,r012900,yes,2,Better Than Bouillon chicken base contains dried whey (milk)
+q15,r134299,yes,2,"Milk, butter, flour, cheddar (dairy, wheat)"
+q15,r098376,yes,2,Potato gnocchi contains wheat flour
+q15,r156651,yes,2,"Campbell's cream of chicken/celery contain wheat, milk"
+q15,r152189,no,2,Good Seasons Italian mix has no wheat/dairy
+q15,r185631,no,2,Chicken bouillon cubes: no confident wheat/dairy
+q15,r054374,no,2,No wheat/dairy ingredients
+q15,r028019,yes,2,"Velveeta (milk); Campbell's cream of chicken (wheat, milk)"
+q15,r178192,yes,2,Pillsbury pie crust and flour (wheat); cream of celery
+q15,r166582,no,2,No wheat/dairy ingredients
+q16,r185353,no,1,Pumpkin/sunflower seeds aren't tree nuts; several mains missing
+q16,r104931,no,2,Pepperidge Farm puff pastry is dairy-free
+q17,r182108,no,2,No wheat; Dijon and Cajun seasoning wheat-free
+q17,r014636,no,2,Barbecue sauce declares no wheat
+q18,r148997,no,2,No fish/shellfish
+q18,r167614,no,2,No fish/shellfish; capers and olives fine
+q18,r069885,no,2,No fish/shellfish
+q18,r017052,no,1,No fish/shellfish; saffron rice side
+q18,r112502,yes,2,"Shrimp, lobster, mussels, crawfish, fish, calamari"
+q19,r102134,yes,1,All-purpose flour (wheat) in roux
+q19,r006110,yes,2,All-purpose flour (wheat) in roux
+q19,r010100,no,2,Barbecue sauce declares no wheat/shellfish
+q19,r193172,no,2,Rice mix not confidently wheat; Tabasco optional
+q19,r156862,no,2,Shrimp is optional; no wheat
+q19,r151845,no,2,Chicken bouillon: no confident wheat/shellfish
+q19,r199549,yes,1,All-purpose flour (wheat) in roux
+q19,r029559,yes,2,Flour (wheat); shrimp and crabmeat (shellfish)
+q19,r030318,no,2,No wheat/shellfish; hot sauce optional
+q20,r192292,yes,2,Campbell's cream of chicken/mushroom contain soy protein
+q20,r025956,no,2,Chicken bouillon: no confident egg/soy/sesame
+q20,r010194,no,1,"Cashews, butter not avoided; rice pilaf side"
+q20,r035215,yes,2,Tortellini (egg pasta) contains egg
+q20,r103755,yes,2,Campbell's cream of celery/mushroom/chicken contain soy
+q20,r036326,yes,2,Campbell's cream of chicken contains soy protein
+q20,r140406,yes,2,Campbell's cream of chicken/mushroom contain soy protein
+q20,r161097,yes,2,Stick margarine contains soy lecithin
+q20,r123458,no,2,Ranch dry mix has no egg/soy/sesame
+q20,r111481,yes,2,Soy sauce (soy)
+q20,r095597,no,2,Chicken bouillon: no confident egg/soy/sesame
+q21,r015161,yes,2,"Egg yolks, Worcestershire, anchovy paste (egg, fish)"
+q21,r016102,no,1,"No fish/egg; side salad, chicken absent"
+q21,r000074,no,1,No fish/egg; side salad
+q21,r053416,yes,2,"Raw egg and anchovy fillets (egg, fish)"
+q21,r167220,no,1,"BBQ sauce no fish/egg; pork chop salad, many missing"
+q21,r199243,yes,1,Mayonnaise and hard boiled eggs (egg)
+q22,r152491,no,2,Red curry paste soy/peanut-free; fish sauce fine
+q22,r198346,no,2,Red curry paste soy/peanut-free
+q22,r083881,yes,2,Soy sauce (soy)
+q22,r094569,yes,2,Soy sauce (soy) and peanut butter (peanut)
+q22,r157736,yes,2,Soy sauce (soy)
+q22,r001156,no,2,Lee Kum Kee oyster sauce declares no soy
+q23,r050175,no,1,No tree nuts; lettuce and anchovies missing
+q23,r044531,no,2,No tree nuts
+q23,r138224,no,2,No tree nuts; eggplant only missing
+q23,r123569,yes,2,Toasted pine nuts (tree nut)
+q23,r159629,no,2,No tree nuts; broccoli only missing
+q24,r131855,no,2,No tree nuts
+q24,r003449,yes,2,Chopped walnuts (tree nut)
+q25,r185446,no,1,"Kielbasa, broth not confidently soy; several veg missing"
+q25,r167924,yes,2,Lipton onion soup mix contains hydrolyzed soy protein
+q25,r065126,no,1,"Beef bouillon not confidently soy; beans, tomatoes missing"
+q25,r081634,no,1,"Stock cube, US Worcestershire no soy; rice side"
+q25,r062787,yes,2,Lipton/Knorr beef and broccoli rice contains soy sauce
+q25,r191950,no,2,Beef bouillon not confidently soy
+q25,r037996,no,2,No soy/sesame; spinach rice pulao
+q25,r025540,no,2,Chili sauce optional; no soy/sesame
+q25,r103755,yes,2,Campbell's cream of celery/mushroom/chicken contain soy
+q26,r132803,yes,2,"Both choices, egg or Egg Beaters, contain egg"
+q26,r110282,no,2,No egg; ice cream optional
+q27,r023580,yes,2,Refrigerated angel hair pasta contains eggs
+q27,r158097,yes,2,Refrigerated cheese ravioli contains eggs
+q27,r173478,no,1,"Gnocchi not confidently egg; gnocchi, ricotta missing"
+q27,r082980,yes,1,Egg substitute (egg)
+q27,r089397,no,1,"Pizza dough has no egg; dough, mozzarella missing"
+q27,r194006,yes,2,Dried cheese ravioli (filled egg pasta) contains egg
+q28,r112279,no,2,Fish bouillon not confidently shellfish/wheat
+q28,r018872,no,1,No shellfish/wheat; carrots and peas missing
+q28,r182987,no,2,Chicken bouillon not confidently wheat
+q29,r076092,no,2,No dairy
+q30,r039470,no,2,No soy/wheat/sesame
+q30,r160192,yes,1,Frozen meatballs contain breadcrumbs (wheat)
+q30,r131105,no,2,"Plain nori, rice vinegar: no soy/wheat/sesame"
+q30,r061317,no,1,"Green curry paste, cashews fine; coconut milk, bok choy missing"

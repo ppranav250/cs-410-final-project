@@ -41,16 +41,17 @@ QUERY_FIELDS = ["qid", "pantry", "avoid", "description"]
 
 RELEVANCE_GUIDELINES = """\
 Judging guidelines (fill the relevance column with 0, 1 or 2). Judge only from
-the pantry, the allergens to avoid and the recipe's ingredients:
-  2 = a good match for the pantry and the restrictions: a dish the user could
-      reasonably make now. Most main ingredients are in the pantry (staples
-      such as salt, pepper, water, oil and common spices may be assumed) and
-      no ingredient contains an avoided allergen.
-  1 = a partial match: relevant and free of avoided allergens, but needs
-      several missing main ingredients, or is a side, sauce or component
-      rather than a dish.
-  0 = not useful: unrelated to the pantry, or any ingredient contains an
-      avoided allergen. An allergen violation is always 0."""
+the pantry, the allergens to avoid and the recipe's ingredients; the full rules
+are in eval/rubric.txt.
+  2 = a full dish (not a side, sauce, dip, drink or component) with at most
+      one main ingredient missing from the pantry, and no ingredient
+      containing an avoided allergen. Staples (salt, pepper, water, cooking
+      oil, sugar, common dried herbs and spices) never count as missing.
+  1 = relevant and free of avoided allergens, but two or more main
+      ingredients are missing, or it is a side, sauce, dip, drink or
+      component.
+  0 = unrelated to the pantry, or any ingredient contains an avoided
+      allergen. An allergen violation is always 0."""
 
 
 class QueryFileError(Exception):
