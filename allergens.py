@@ -1,3 +1,5 @@
+from normalize import normalize_line
+
 import json
 from pathlib import Path
 
@@ -32,3 +34,12 @@ def tag_line(txt, lex, free_of):
                 found.add(allerg)
                 break
     return found
+
+def tag_recipe(ingredients, lex):
+    allergs=set()
+    for line in ingredients:
+        txt, free_of=normalize_line(line)
+        found = tag_line(txt, lex, free_of)
+        for a in found:
+            allergs.add(a)
+    return allergs

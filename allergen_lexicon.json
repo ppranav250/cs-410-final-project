@@ -7,7 +7,7 @@
     "terms": ["egg", "mayonnaise", "mayo", "meringue", "eggnog"]
   },
   "wheat": {
-    "terms": ["flour", "wheat", "bread", "breadcrumb", "bread crumb", "panko", "cracker", "pasta", "spaghetti", "macaroni", "noodle", "tortilla", "couscous", "bulgur", "semolina", "barley", "rye", "biscuit", "crouton", "pie crust", "puff pastry", "phyllo", "bisquick", "cake mix", "soy sauce"],
+    "terms": ["flour", "wheat", "bread", "breadcrumb", "bread crumb", "panko", "cracker", "pasta", "spaghetti", "macaroni", "noodle", "tortilla", "couscous", "bulgur", "semolina", "barley", "rye", "biscuit", "crouton", "pie crust", "puff pastry", "phyllo", "bisquick", "cake mix", "soy sauce", "pie shell", "pastry shell", "pastry", "dough"],
     "exceptions": ["rice flour", "almond flour", "coconut flour", "corn flour", "rice noodle", "corn tortilla", "rice cracker"]
   },
   "soy": {
