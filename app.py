@@ -104,13 +104,14 @@ def render_header():
     st.title(APP_TITLE, anchor=False)
     st.write(
         "List the ingredients you have and the allergens to avoid. Recipes are "
-        "retrieved with BM25 and any recipe containing an avoided allergen is "
-        "removed. The rest are ranked by a blend of keyword match and pantry "
+        "retrieved with BM25 and any recipe whose ingredients or title name an "
+        "avoided allergen is removed. The rest are ranked by a blend of keyword match and pantry "
         "coverage, which you can adjust with the balance slider."
     )
     st.caption(
-        "Allergen detection is keyword-based and is not a substitute for "
-        "reading ingredient labels."
+        "Allergen detection is keyword-based: it can miss allergens hidden in "
+        "packaged products such as gravy or soup mixes, and it is not a "
+        "substitute for reading ingredient labels."
     )
 
 
