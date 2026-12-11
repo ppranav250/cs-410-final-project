@@ -1,6 +1,6 @@
 # What's In My Fridge: Allergy-Aware Recipe Retrieval
 
-Given the ingredients you have and the allergens you avoid, this tool searches 200,000 RecipeNLG recipes with BM25, removes every recipe whose ingredients or title name an avoided allergen (including hidden sources such as whey or soy sauce), and ranks the rest by how much of each recipe your pantry already covers. Each result lists the ingredients you still need. It runs as a command-line tool and as a Streamlit web app.
+Given the ingredients you have and the allergens you avoid, this tool searches 200,000 RecipeNLG recipes with BM25, removes recipes whose ingredients or title match an avoided allergen in its keyword lexicon (including hidden sources such as whey or soy sauce), and ranks the rest by how much of each recipe your pantry already covers. Each result lists the ingredients you still need. It runs as a command-line tool and as a Streamlit web app.
 
 ## Setup
 
@@ -30,7 +30,7 @@ python build_index.py     # writes the Lucene index to indexes/recipes
 python search.py --pantry "chicken, broccoli, garlic, ginger, rice" --avoid soy wheat --k 5
 ```
 
-Prints the top 5 soy- and wheat-free recipes with their score, normalized BM25, pantry coverage and missing ingredients. Other flags: `--k` (default 10), `--alpha` (default 0.5) and `--pool` (default 200); `--avoid` accepts `dairy egg wheat soy peanut tree_nut fish shellfish sesame`.
+Prints the top 5 recipes not flagged for soy or wheat with their score, normalized BM25, pantry coverage and missing ingredients. Other flags: `--k` (default 10), `--alpha` (default 0.5) and `--pool` (default 200); `--avoid` accepts `dairy egg wheat soy peanut tree_nut fish shellfish sesame`.
 
 ```bash
 streamlit run app.py
@@ -72,7 +72,7 @@ Thirty queries (`eval/queries.json`) pair a pantry with one to three avoided all
 Strict P@5 counts only grade-2 recipes. The judge-detected violation rate is the share of top-10 results graded 0; every 0 in these labels is an allergen violation.
 
 - The full system is better on nDCG@10 and P@5 by a paired t-test over the 30 queries (p < 0.001 for both).
-- Much of the gain comes from the allergen filter itself, because unsafe recipes are graded 0: BM25 order after filtering (alpha = 1) already reaches 0.756 nDCG@10. Coverage ranking raises nDCG@10 to 0.807 and Strict P@5 from 0.387 to 0.553, at a small cost in P@5 (0.940 to 0.913).
+- Much of the gain comes from the allergen filter itself, because unsafe recipes are graded 0: BM25 order after filtering (alpha = 1) already reaches 0.756 nDCG@10. Coverage ranking raises nDCG@10 to 0.807 (not significant, p = 0.10) and Strict P@5 from 0.387 to 0.553, at a small cost in P@5 (0.940 to 0.913).
 - The full system cuts unsafe results from 55.7% to 8.0%; with BM25 order after filtering the rate is 4.7%, so coverage ranking surfaces more unsafe recipes. The system's own lexicon reports 0.0%, but it is the same lexicon the filter uses, so it measures consistency, not safety.
 - Lower alpha scored higher on nDCG@10 and Strict P@5 for these queries (nDCG@10 0.828 at alpha = 0), though not on P@5. The default of 0.5 was not tuned on them.
 
